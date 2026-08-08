@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CITY ROCK CHURCH - Worship Console Dashboard</title>
+
+  <!-- Google Fonts: Anton + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <!-- Background Layer -->
+  <div class="bg-layer"></div>
+
+  <!-- Dashboard Container -->
+  <div class="dashboard">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-left">
+        <img src="./assets/CRC LOGO WHITE.png" alt="CRC Logo" class="header-logo" />
+        <span class="header-title">Worship Console</span>
+      </div>
+      <div class="header-right">
+        <div class="user-profile">
+          <div class="user-avatar">W</div>
+          <span class="user-name">Worshipper</span>
+        </div>
+        <button class="btn-logout" id="logoutBtn" onclick="handleLogout()">
+          <i data-lucide="log-out" class="icon-sm"></i>
+          <span>Logout</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <!-- Welcome Banner -->
+      <div class="welcome-banner">
+        <h2 class="welcome-title">Welcome back, Worshipper! 👋</h2>
+        <p class="welcome-subtitle">Plan and manage your worship projects seamlessly.</p>
+      </div>
+
+      <!-- Calendar Controls -->
+      <div class="calendar-controls">
+        <div class="calendar-nav">
+          <button class="btn-nav" id="prevMonthBtn">
+            <i data-lucide="chevron-left" class="icon-sm"></i>
+            Previous Month
+          </button>
+          <h3 class="month-label" id="monthLabel">August 2026</h3>
+          <button class="btn-nav" id="nextMonthBtn">
+            Next Month
+            <i data-lucide="chevron-right" class="icon-sm"></i>
+          </button>
+        </div>
+        <button class="btn-primary" id="newProjectBtn">
+          <i data-lucide="plus" class="icon-sm"></i>
+          Create New Project
+        </button>
+      </div>
+
+      <!-- Calendar Grid -->
+      <div class="calendar-container">
+        <div class="calendar-grid" id="calendarGrid">
+          <!-- Calendar rendered by JS -->
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- ============ MODALS ============ -->
+
+  <!-- Project Detail Modal (click date cell) -->
+  <div class="modal-overlay" id="projectModal">
+    <div class="modal glass-card">
+      <div class="modal-header">
+        <h3 class="modal-title" id="modalDateTitle">Projects for Sunday, August 9, 2026</h3>
+        <button class="modal-close" id="modalCloseBtn">
+          <i data-lucide="x" class="icon-sm"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="projectList">
+        <!-- Project items rendered by JS -->
+      </div>
+      <div class="modal-footer">
+        <button class="btn-primary btn-sm" id="modalAddProjectBtn">
+          <i data-lucide="plus" class="icon-sm"></i>
+          Add Project
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- New / Edit Project Modal -->
+  <div class="modal-overlay" id="newProjectModal">
+    <div class="modal glass-card modal-form">
+      <div class="modal-header">
+        <h3 class="modal-title" id="newProjectModalTitle">Create New Project</h3>
+        <button class="modal-close" id="newProjectCloseBtn">
+          <i data-lucide="x" class="icon-sm"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form id="projectForm" onsubmit="return saveProject(event)">
+          <div class="form-group">
+            <label for="projectDate">Project Date</label>
+            <input type="date" id="projectDate" class="form-input" required />
+          </div>
+          <div class="form-group">
+            <label for="projectName">Project Name</label>
+            <input type="text" id="projectName" class="form-input" placeholder="e.g. Morning Service" required />
+          </div>
+          <div class="form-group">
+            <label for="projectTime">Time</label>
+            <input type="time" id="projectTime" class="form-input" value="09:00" />
+          </div>
+          <div class="form-group">
+            <label for="projectNotes">Service Type / Notes</label>
+            <textarea id="projectNotes" class="form-input form-textarea" placeholder="e.g. Main Service, Youth Fellowship, etc." rows="3"></textarea>
+          </div>
+          <input type="hidden" id="editProjectId" value="" />
+          <div class="form-actions">
+            <button type="button" class="btn-secondary btn-sm" onclick="closeNewProjectModal()">Cancel</button>
+            <button type="submit" class="btn-primary btn-sm" id="saveProjectBtn">Save Project</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="dashboard.js"></script>
+</body>
+</html>

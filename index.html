@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CITY ROCK CHURCH - Worship Console</title>
+
+  <!-- Google Fonts: Anton + Caveat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Descope Web Component -->
+  <script src="https://unpkg.com/@descope/web-component@latest/dist/index.js"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Background Image -->
+  <div class="bg-layer"></div>
+
+  <!-- Main Container -->
+  <div class="app-container">
+    <!-- Glassmorphic Welcome Card -->
+    <div class="glass-card" id="glassCard">
+      <!-- Decorative top gradient line -->
+      <div class="card-top-line"></div>
+
+      <!-- Logo Section -->
+      <div class="logo-section" id="logoSection">
+        <div class="logo-wrapper glass-shine">
+          <img src="./assets/CRC Logo.png" alt="CITY ROCK CHURCH Logo" class="logo-img" id="logoImg" />
+        </div>
+        <h1 class="church-name">CITY ROCK CHURCH</h1>
+        <p class="church-location">(CBE)</p>
+        <p class="worship-console">Worship Console</p>
+      </div>
+
+      <!-- Welcome View -->
+      <div class="welcome-view" id="welcomeView">
+        <h2 class="welcome-title">WELCOME TO</h2>
+        <div class="btn-group">
+          <button class="btn btn-primary" id="signInBtn">SIGN IN</button>
+          <button class="btn btn-secondary" id="signUpBtn">SIGN UP</button>
+        </div>
+      </div>
+
+      <!-- Auth View -->
+      <div class="auth-view" id="authView">
+        <button class="back-btn" id="backBtn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M19 12H5" />
+            <path d="M12 19l-7-7 7-7" />
+          </svg>
+          Back
+        </button>
+        <div class="auth-content" id="authContent">
+          <descope-wc
+            id="descopeWc"
+            project-id="P3HdHiL3KM7UoZaDwZAjY97Tr3XW"
+            flow-id="sign-up-or-in"
+            theme="light">
+          </descope-wc>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="script.js"></script>
+</body>
+</html>
