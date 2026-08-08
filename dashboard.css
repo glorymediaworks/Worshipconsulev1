@@ -561,6 +561,10 @@ body {
   color: #1a1a2e;
 }
 
+.project-item-btn.open-console:hover {
+  color: #8b5cf6;
+}
+
 .project-item-btn.edit:hover {
   color: #2563eb;
 }

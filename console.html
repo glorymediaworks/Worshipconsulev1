@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Worship Console - Live Service</title>
+
+  <!-- Google Fonts: Anton + Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Styles -->
+  <link rel="stylesheet" href="console.css" />
+</head>
+<body>
+  <!-- ================= HEADER ================= -->
+  <header class="console-header">
+    <div class="header-left">
+      <img src="./assets/CRC LOGO WHITE.png" alt="CRC Logo" class="header-logo" />
+      <div class="header-branding">
+        <span class="header-title">Worship Console</span>
+        <span class="header-project" id="projectContext">
+          <span class="project-date" id="projectDate"></span>
+          <span class="project-separator">•</span>
+          <span class="project-name" id="projectName"></span>
+        </span>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="btn-stop" id="stopBtn" title="Emergency Blackout">
+        STOP!
+      </button>
+      <button class="btn-live" id="liveBtn" title="Toggle Live Broadcast">
+        <span class="live-dot" id="liveDot"></span>
+        <span id="liveText">LIVE</span>
+      </button>
+      <button class="btn-back" onclick="goBack()" title="Back to Calendar">
+        <i data-lucide="arrow-left" class="icon-sm"></i>
+      </button>
+    </div>
+  </header>
+
+  <!-- ================= MAIN WORKSPACE ================= -->
+  <div class="workspace">
+    <!-- Panel 1: Elements Menu -->
+    <aside class="panel panel-elements" id="elementsPanel">
+      <div class="panel-header">
+        <h3 class="panel-title anton">ELEMENTS</h3>
+      </div>
+      <div class="search-bar">
+        <i data-lucide="search" class="icon-sm search-icon"></i>
+        <input type="text" id="searchInput" placeholder="Search 🔍" />
+      </div>
+      <div class="elements-list" id="elementsList">
+        <button class="element-btn" onclick="openElementModal('song')">
+          <i data-lucide="music" class="icon-md"></i>
+          <span>Add Song</span>
+          <span class="plus">+</span>
+        </button>
+        <button class="element-btn" onclick="openElementModal('image')">
+          <i data-lucide="image" class="icon-md"></i>
+          <span>Add Image</span>
+          <span class="plus">+</span>
+        </button>
+        <button class="element-btn" onclick="openElementModal('video')">
+          <i data-lucide="video" class="icon-md"></i>
+          <span>Add Videos</span>
+          <span class="plus">+</span>
+        </button>
+        <button class="element-btn" onclick="openElementModal('slideshow')">
+          <i data-lucide="presentation" class="icon-md"></i>
+          <span>Add SlideShow</span>
+          <span class="plus">+</span>
+        </button>
+        <button class="element-btn" onclick="openElementModal('verse')">
+          <i data-lucide="book-open" class="icon-md"></i>
+          <span>Add Bible Verse</span>
+          <span class="plus">+</span>
+        </button>
+        <button class="element-btn" onclick="openElementModal('browser')">
+          <i data-lucide="globe" class="icon-md"></i>
+          <span>Browser</span>
+          <span class="plus">+</span>
+        </button>
+        <button class="element-btn" onclick="openElementModal('fileviewer')">
+          <i data-lucide="file-text" class="icon-md"></i>
+          <span>Fileviewer</span>
+          <span class="plus">+</span>
+        </button>
+        <button class="element-btn" onclick="openElementModal('bgimage')">
+          <i data-lucide="image-plus" class="icon-md"></i>
+          <span>Add BG Image</span>
+          <span class="plus">+</span>
+        </button>
+        <button class="element-btn" onclick="openElementModal('bgvideo')">
+          <i data-lucide="video-plus" class="icon-md"></i>
+          <span>Add BG Video</span>
+          <span class="plus">+</span>
+        </button>
+        <button class="element-btn" onclick="openElementModal('scrolltext')">
+          <i data-lucide="chevrons-down" class="icon-md"></i>
+          <span>Scroll Text</span>
+          <span class="plus">+</span>
+        </button>
+        <button class="element-btn" onclick="openElementModal('actions')">
+          <i data-lucide="zap" class="icon-md"></i>
+          <span>Actions Elements</span>
+          <span class="plus">+</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Panel 2: Service Items List -->
+    <aside class="panel panel-items" id="itemsPanel">
+      <div class="panel-header">
+        <h3 class="panel-title anton">SERVICE ITEMS</h3>
+      </div>
+      <div class="items-container" id="itemsContainer">
+        <!-- Dynamically rendered service items -->
+      </div>
+    </aside>
+
+    <!-- Panel 3: Central Slide Deck Canvas -->
+    <main class="panel panel-canvas" id="canvasPanel">
+      <div class="canvas-header">
+        <div class="canvas-title">
+          <span id="currentItemName" class="current-item-name">No Item Selected</span>
+        </div>
+        <button class="btn-save" onclick="saveToCloud()">
+          <i data-lucide="cloud-upload" class="icon-sm"></i>
+          SAVE CHANGES TO CLOUD
+        </button>
+      </div>
+      <div class="canvas-body" id="canvasBody">
+        <!-- Slide deck sections rendered here -->
+      </div>
+    </main>
+
+    <!-- Panel 4: Live Preview -->
+    <aside class="panel panel-preview" id="previewPanel">
+      <div class="panel-header">
+        <h3 class="panel-title anton">
+          <span class="live-indicator">●</span>
+          LIVE PREVIEW
+        </h3>
+        <span class="live-clock" id="liveClock"></span>
+      </div>
+
+      <!-- Live Preview Screen -->
+      <div class="live-screen" id="liveScreen">
+        <div class="live-screen-content" id="liveScreenContent">
+          <span class="placeholder-text">Select a slide to preview</span>
+        </div>
+      </div>
+
+      <div class="preview-controls">
+        <button class="btn-prev" onclick="stepSlides(-1)">
+          <i data-lucide="chevron-left" class="icon-sm"></i>
+          PREVIOUS
+        </button>
+        <button class="btn-next" onclick="stepSlides(1)">
+          NEXT <i data-lucide="chevron-right" class="icon-sm"></i>
+        </button>
+      </div>
+
+      <!-- Transitions Selector -->
+      <div class="transitions-section">
+        <h4 class="section-title anton">TRANSITIONS</h4>
+        <div class="transition-pills" id="transitionPills">
+          <button class="pill active" data-transition="fade">FADE</button>
+          <button class="pill" data-transition="slide">SLIDE</button>
+          <button class="pill" data-transition="zoom">ZOOM</button>
+          <button class="pill" data-transition="wipe">WIPE</button>
+          <button class="pill" data-transition="crossfade">CROSSFADE</button>
+          <button class="pill" data-transition="blur">BLUR</button>
+        </div>
+      </div>
+
+      <!-- Notes & Lower Third -->
+      <div class="notes-section">
+        <h4 class="section-title anton">NOTES & LOWER-THIRD</h4>
+        <input type="text" id="notesInput" class="notes-input" placeholder="Enter announcement or ticker text..." />
+        <div class="notes-actions">
+          <button class="btn-notes" onclick="sendNotes()">NOTES TO DISPLAY</button>
+          <button class="btn-send-live" onclick="sendNotesToLive()">SEND TO LIVE</button>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+  <div class="modal-overlay" id="elementModal">
+    <div class="modal glass-card" id="elementModalBox">
+      <div class="modal-header">
+        <h3 class="modal-title anton" id="elementModalTitle">Add Song</h3>
+        <button class="modal-close" onclick="closeElementModal()">
+          <i data-lucide="x" class="icon-sm"></i>
+        </button>
+      </div>
+      <div class="modal-body" id="elementModalBody">
+        <!-- Rendered dynamically based on element type -->
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-overlay" id="slideModal">
+    <div class="modal glass-card">
+      <div class="modal-header">
+        <h3 class="modal-title anton">Add Slide</h3>
+        <button class="modal-close" onclick="closeSlideModal()">
+          <i data-lucide="x" class="icon-sm"></i>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="form-group">
+          <label>Slide Label</label>
+          <input type="text" id="slideLabel" class="form-input" placeholder="e.g. VERSE 1" />
+        </div>
+        <div class="form-group">
+          <label>Slide Content</label>
+          <textarea id="slideContent" class="form-input form-textarea" placeholder="Enter slide text..."></textarea>
+        </div>
+        <div class="form-actions">
+          <button class="btn-secondary btn-sm" onclick="closeSlideModal()">Cancel</button>
+          <button class="btn-primary btn-sm" onclick="saveSlide()">Add Slide</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="console.js"></script>
+</body>
+</html>

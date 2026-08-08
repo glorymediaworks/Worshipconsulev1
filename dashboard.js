@@ -9,8 +9,9 @@ let currentMonth = new Date().getMonth();
 let selectedDate = null;
 let editingProjectId = null;
 
-// Load user info from localStorage
-const currentUser = JSON.parse(localStorage.getItem('crc_user') || '{}');
+// Load user info from localStorage (support both new and legacy keys)
+const storedUser = localStorage.getItem('DS_USER') || localStorage.getItem('crc_user') || '{}';
+const currentUser = JSON.parse(storedUser);
 const userName = currentUser.name || currentUser.email?.split('@')[0] || 'Worshipper';
 const userEmail = currentUser.email || '';
 
@@ -216,6 +217,9 @@ function openProjectModal(dateKey) {
           </div>
         </div>
         <div class="project-item-actions">
+          <button class="project-item-btn open-console" onclick="openInConsole('${dateKey}', '${project.title.replace(/'/g, "\\'")}')" title="Open in Console">
+            <i data-lucide="monitor-play" class="icon-sm"></i>
+          </button>
           <button class="project-item-btn edit" onclick="editProject('${dateKey}', ${project.id})" title="Edit">
             <i data-lucide="pencil" class="icon-sm"></i>
           </button>
@@ -348,6 +352,15 @@ function saveProject(e) {
   refreshIcons();
 
   return false;
+}
+
+// ---------- Open Console ----------
+function openInConsole(dateKey, projectTitle) {
+  // Format date as DD-MM-YYYY
+  const [y, m, d] = dateKey.split('-');
+  const formattedDate = `${d}-${m}-${y}`;
+  const encodedProject = encodeURIComponent(projectTitle);
+  window.location.href = `console.html?date=${formattedDate}&project=${encodedProject}`;
 }
 
 // ---------- Logout ----------

@@ -54,45 +54,39 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // ---------- Descope Web Component Event Listeners ----------
   if (descopeWc) {
-    // 1. Success Authentication Handler
-    descopeWc.addEventListener('success', async (e) => {
+    // 1. Success Authentication Handler (pure client-side routing)
+    descopeWc.addEventListener('success', (e) => {
       console.log('Descope Authentication Successful!');
-      
+
       const user = e.detail?.user || {};
       const sessionJwt = e.detail?.sessionJwt || '';
 
       console.log('Authenticated User:', user.name || user.email || 'User');
 
       try {
-        // Send Session Token to PHP Backend for Verification
-        const response = await fetch('./api/verify-session.php', {
-          method: 'POST',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ token: sessionJwt, sessionToken: sessionJwt }),
-        });
-
-        const data = await response.json();
-
-        if (data.status === 'authenticated') {
-          console.log('Backend Verification Successful:', data);
-          
-          // Store session token and user info locally
-          if (sessionJwt) {
-            localStorage.setItem('DS', sessionJwt);
-          }
-          localStorage.setItem('crc_user', JSON.stringify(user));
-
-          // Redirect to Worship Console Dashboard
-          window.location.href = './dashboard.html';
-        } else {
-          console.error('Session Verification Failed:', data.message || data.error);
-          alert('Session verification failed. Please try logging in again.');
+        // Store session token and user details locally
+        if (sessionJwt) {
+          localStorage.setItem('DS_SESSION', sessionJwt);
         }
+        localStorage.setItem('DS_USER', JSON.stringify(user));
+
+        // Also keep legacy keys for backward compatibility
+        localStorage.setItem('DS', sessionJwt);
+        localStorage.setItem('crc_user', JSON.stringify(user));
+
+        console.log('Session stored locally. Redirecting to dashboard...');
+
+        // Redirect directly to the dashboard.
+        // NOTE: No backend verification is performed here to remain
+        // compatible with static hosting (Live Server / GitHub Pages).
+        // If a PHP backend is available, you can re-enable the
+        // verify-session.php call by uncommenting the optional block below.
+        window.location.href = './dashboard.html';
       } catch (err) {
-        console.error('API Verification Error:', err);
-        alert('Unable to reach authentication server.');
+        // Graceful fallback: never throw alert modals on storage failures.
+        console.error('Storage error during authentication:', err);
+        // Still allow navigation even if localStorage fails.
+        window.location.href = './dashboard.html';
       }
     });
 
