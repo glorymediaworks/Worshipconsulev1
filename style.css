@@ -276,11 +276,62 @@ body {
   margin-top: 8px;
 }
 
-/* ---------- Descope Web Component ---------- */
-descope-wc {
-  width: 100%;
-  min-height: 380px;
+/* ---------- Login Form ---------- */
+.login-form {
+  margin-top: 8px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
   display: block;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  color: #4b5563;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.form-input {
+  width: 100%;
+  padding: 14px 16px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 2px solid rgba(0, 0, 0, 0.1);
+  border-radius: 12px;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 15px;
+  color: #1a1a2e;
+  outline: none;
+  transition: all 0.2s ease;
+}
+
+.form-input::placeholder {
+  color: #9ca3af;
+}
+
+.form-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.error-message {
+  min-height: 24px;
+  color: #dc2626;
+  font-family: 'Inter', system-ui, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  margin-bottom: 12px;
+  text-align: center;
+  padding: 6px 0;
+}
+
+.login-btn {
+  margin-top: 4px;
+  padding: 16px 32px;
 }
 
 /* ---------- Transition States ---------- */
@@ -337,5 +388,14 @@ descope-wc {
   .btn {
     font-size: 14px;
     padding: 14px 24px;
+  }
+
+  .form-input {
+    padding: 12px 14px;
+    font-size: 14px;
+  }
+
+  .login-form {
+    margin-top: 4px;
   }
 }

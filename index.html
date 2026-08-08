@@ -10,9 +10,6 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Descope Web Component -->
-  <script src="https://unpkg.com/@descope/web-component@latest/dist/index.js"></script>
-
   <!-- Styles -->
   <link rel="stylesheet" href="style.css" />
 </head>
@@ -46,7 +43,7 @@
         </div>
       </div>
 
-      <!-- Auth View -->
+      <!-- Auth View (Custom Login Form) -->
       <div class="auth-view" id="authView">
         <button class="back-btn" id="backBtn">
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -56,12 +53,34 @@
           Back
         </button>
         <div class="auth-content" id="authContent">
-          <descope-wc
-            id="descopeWc"
-            project-id="P3HdHiL3KM7UoZaDwZAjY97Tr3XW"
-            flow-id="sign-up-or-in"
-            theme="light">
-          </descope-wc>
+          <form class="login-form" id="loginForm" autocomplete="off">
+            <div class="form-group">
+              <label for="username">Username</label>
+              <input
+                type="text"
+                id="username"
+                class="form-input"
+                placeholder="Username"
+                autocomplete="off"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="password">Password</label>
+              <input
+                type="password"
+                id="password"
+                class="form-input"
+                placeholder="Password"
+                autocomplete="current-password"
+                required
+              />
+            </div>
+            <div class="error-message" id="errorMessage"></div>
+            <button type="submit" class="btn btn-primary login-btn" id="loginBtn">
+              LOGIN
+            </button>
+          </form>
         </div>
       </div>
     </div>

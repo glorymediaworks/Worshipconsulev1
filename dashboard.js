@@ -365,6 +365,10 @@ function openInConsole(dateKey, projectTitle) {
 
 // ---------- Logout ----------
 function handleLogout() {
+  // Clear auth state
+  localStorage.removeItem('IS_AUTHENTICATED');
+  localStorage.removeItem('DS_USER');
+  localStorage.removeItem('crc_user');
   window.location.href = 'index.html';
 }
 
@@ -424,6 +428,11 @@ document.addEventListener('keydown', (e) => {
 });
 
 // ---------- Initialize ----------
+// Check authentication
+if (localStorage.getItem('IS_AUTHENTICATED') !== 'true') {
+  window.location.href = 'index.html';
+}
+
 // Set user info in header
 const userNameEl = document.querySelector('.user-name');
 const userAvatarEl = document.querySelector('.user-avatar');

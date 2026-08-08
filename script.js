@@ -1,6 +1,6 @@
 /* ============================================
    CITY ROCK CHURCH - Worship Console
-   Dynamic DOM Transitions & Descope Auth
+   Custom Login Authentication
    ============================================ */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -10,19 +10,17 @@ document.addEventListener('DOMContentLoaded', () => {
   const signInBtn = document.getElementById('signInBtn');
   const signUpBtn = document.getElementById('signUpBtn');
   const backBtn = document.getElementById('backBtn');
-  const descopeWc = document.getElementById('descopeWc') || document.querySelector('descope-wc');
+  const loginForm = document.getElementById('loginForm');
+  const usernameInput = document.getElementById('username');
+  const passwordInput = document.getElementById('password');
+  const errorMessage = document.getElementById('errorMessage');
 
-  // ---------- State ----------
-  const DESCOPE_PROJECT_ID = 'P3HdHiL3KM7UoZaDwZAjY97Tr3XW';
-  const DESCOPE_FLOW_ID = 'sign-up-or-in';
+  // ---------- Hardcoded Credentials ----------
+  const VALID_USERNAME = 'admin';
+  const VALID_PASSWORD = 'admin@123';
 
   // ---------- Transition to Auth View ----------
   function showAuthView() {
-    if (descopeWc) {
-      descopeWc.setAttribute('project-id', DESCOPE_PROJECT_ID);
-      descopeWc.setAttribute('flow-id', DESCOPE_FLOW_ID);
-    }
-
     // Trigger glass card upward logo translation
     if (glassCard) {
       glassCard.classList.add('auth-active');
@@ -45,6 +43,36 @@ document.addEventListener('DOMContentLoaded', () => {
     if (glassCard) {
       glassCard.classList.remove('auth-active');
     }
+
+    // Clear error and form fields
+    if (errorMessage) errorMessage.textContent = '';
+    if (loginForm) loginForm.reset();
+  }
+
+  // ---------- Login Validation ----------
+  function handleLogin(e) {
+    e.preventDefault();
+
+    const username = usernameInput.value.trim();
+    const password = passwordInput.value;
+
+    if (username === VALID_USERNAME && password === VALID_PASSWORD) {
+      // Success: store auth flag and redirect
+      localStorage.setItem('IS_AUTHENTICATED', 'true');
+
+      // Store user info for dashboard display
+      localStorage.setItem('DS_USER', JSON.stringify({ name: 'Admin', username: 'admin' }));
+      localStorage.setItem('crc_user', JSON.stringify({ name: 'Admin', username: 'admin' }));
+
+      window.location.href = './dashboard.html';
+    } else {
+      // Failure: show red error message
+      if (errorMessage) {
+        errorMessage.textContent = 'Invalid Username or Password';
+      }
+      passwordInput.value = '';
+      passwordInput.focus();
+    }
   }
 
   // ---------- UI Action Listeners ----------
@@ -52,49 +80,8 @@ document.addEventListener('DOMContentLoaded', () => {
   if (signUpBtn) signUpBtn.addEventListener('click', showAuthView);
   if (backBtn) backBtn.addEventListener('click', showWelcomeView);
 
-  // ---------- Descope Web Component Event Listeners ----------
-  if (descopeWc) {
-    // 1. Success Authentication Handler (pure client-side routing)
-    descopeWc.addEventListener('success', (e) => {
-      console.log('Descope Authentication Successful!');
-
-      const user = e.detail?.user || {};
-      const sessionJwt = e.detail?.sessionJwt || '';
-
-      console.log('Authenticated User:', user.name || user.email || 'User');
-
-      try {
-        // Store session token and user details locally
-        if (sessionJwt) {
-          localStorage.setItem('DS_SESSION', sessionJwt);
-        }
-        localStorage.setItem('DS_USER', JSON.stringify(user));
-
-        // Also keep legacy keys for backward compatibility
-        localStorage.setItem('DS', sessionJwt);
-        localStorage.setItem('crc_user', JSON.stringify(user));
-
-        console.log('Session stored locally. Redirecting to dashboard...');
-
-        // Redirect directly to the dashboard.
-        // NOTE: No backend verification is performed here to remain
-        // compatible with static hosting (Live Server / GitHub Pages).
-        // If a PHP backend is available, you can re-enable the
-        // verify-session.php call by uncommenting the optional block below.
-        window.location.href = './dashboard.html';
-      } catch (err) {
-        // Graceful fallback: never throw alert modals on storage failures.
-        console.error('Storage error during authentication:', err);
-        // Still allow navigation even if localStorage fails.
-        window.location.href = './dashboard.html';
-      }
-    });
-
-    // 2. Error Handler
-    descopeWc.addEventListener('error', (e) => {
-      console.error('Descope Flow Error:', e.detail);
-    });
-  } else {
-    console.warn('Descope Web Component (<descope-wc>) not found in DOM.');
+  // ---------- Login Form Submission ----------
+  if (loginForm) {
+    loginForm.addEventListener('submit', handleLogin);
   }
 });
